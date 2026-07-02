@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💧 Gotas Inteligentes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #e6f7f1, #d0f0ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .screen {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      width: 95%;
+      max-width: 420px;
+      padding: 30px 20px;
+      border-radius: 25px;
+      background: white;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      animation: fadeIn 0.4s ease;
+    }
+    .active { display: flex; }
+    h1, h2 { color: #176d4f; margin-bottom: 15px; }
+    p { color: #444; margin-bottom: 15px; }
+    input {
+      padding: 12px;
+      width: 85%;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      outline: none;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #4ba6e0;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    button:hover { background: #3a8cc2; transform: scale(1.03); }
+    .menu button {
+      background: #fff;
+      color: #176d4f;
+      border: 2px solid #4ba6e0;
+      font-weight: bold;
+    }
+    .card {
+      background: #f7fbfd;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 10px 0;
+      width: 100%;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .card:hover { background: #e6f7f1; transform: translateY(-3px); }
+    .list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+    img { border-radius: 10px; margin-top: 10px; }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+  </style>
+</head>
+<body>
+
+  <!-- Tela 1: Inicial -->
+  <div class="screen active" id="tela1">
+    <h1>💧 Gotas Inteligentes</h1>
+    <p>Irrigando o futuro com economia de água</p>
+    <button onclick="irPara('tela2')">➡️ Começar</button>
+  </div>
+
+  <!-- Tela 2: Login -->
+  <div class="screen" id="tela2">
+    <h1>🔐 Login</h1>
+    <input type="email" placeholder="📧 Endereço de e-mail">
+    <input type="password" placeholder="🔑 Senha">
+    <button onclick="irPara('tela3')">Entrar</button>
+    <button onclick="irPara('tela1')">⬅️ Voltar</button>
+  </div>
+
+  <!-- Tela 3: Menu Principal -->
+  <div class="screen menu" id="tela3">
+    <h2>📌 Menu Principal</h2>
+    <button onclick="irPara('tela4')">🌡️ Escala de Irrigação</button>
+    <button onclick="irPara('tela5')">💧 Consumo de Água</button>
+    <button onclick="irPara('tela6')">🌱 Dicas Sustentáveis</button>
+    <button onclick="irPara('tela7')">🌿 Irrigação da Planta</button>
+    <button onclick="irPara('tela2')">⬅️ Sair</button>
+  </div>
+
+  <!-- Tela 4: Escala de Irrigação -->
+  <div class="screen" id="tela4">
+    <h2>🌡️ Escala de Irrigação</h2>
+    <div class="card">🔹 Baixa - Para hortas pequenas</div>
+    <div class="card">🔹 Média - Para cultivos regulares</div>
+    <div class="card">🔹 Alta - Para plantações maiores</div>
+    <button onclick="irPara('tela3')">⬅️ Voltar</button>
+  </div>
+
+  <!-- Tela 5: Solo Seco / Consumo -->
+  <div class="screen" id="tela5">
+    <h2>💧 Solo Seco</h2>
+    <p>O solo está seco. Recomenda-se iniciar a irrigação.</p>
+    <button>▶️ Ativar Irrigação</button>
+    <h3>📈 Umidade</h3>
+    <img src="https://quickchart.io/chart?c={type:'line',data:{labels:['7d','6d','5d','4d','3d','2d','1d'],datasets:[{data:[80,60,55,40,35,20,10]}]}}" style="width:90%;">
+    <button onclick="irPara('tela3')">⬅️ Voltar</button>
+  </div>
+
+  <!-- Tela 6: Dicas Sustentáveis -->
+  <div class="screen" id="tela6">
+    <h2>🌱 Dicas Sustentáveis</h2>
+    <div class="card">
+      ♻️ <b>Reduza:</b> Consuma menos e de forma consciente.<br><br>
+      🔄 <b>Reutilize:</b> Dê novos usos a potes, roupas e objetos.<br><br>
+      🗑️ <b>Recicle:</b> Separe e limpe embalagens para coleta seletiva.
+    </div>
+    <button onclick="irPara('tela3')">⬅️ Voltar</button>
+  </div>
+
+  <!-- Tela 7: Lista de Plantas -->
+  <div class="screen" id="tela7">
+    <h2>🌿 Irrigação da Planta</h2>
+    <div class="list">
+      <div class="card" onclick="irPara('planta-horta')">🥬 Horta</div>
+      <div class="card" onclick="irPara('planta-feijao')">🌱 Feijão</div>
+      <div class="card" onclick="irPara('planta-banana')">🍌 Banana</div>
+      <div class="card" onclick="irPara('planta-melancia')">🍉 Melancia</div>
+      <div class="card" onclick="irPara('planta-milho')">🌽 Milho</div>
+      <div class="card" onclick="irPara('planta-abacaxi')">🍍 Abacaxi</div>
+    </div>
+    <button onclick="irPara('tela3')">⬅️ Voltar</button>
+  </div>
+
+  <!-- Telas individuais das plantas -->
+  <div class="screen" id="planta-horta">
+    <h2>🥬 Horta</h2>
+    <div class="card">Baixa: 5 min</div>
+    <div class="card">Média: 10 min</div>
+    <div class="card">Alta: 15 min</div>
+    <button onclick="irPara('tela7')">⬅️ Voltar</button>
+  </div>
+
+  <div class="screen" id="planta-feijao">
+    <h2>🌱 Feijão</h2>
+    <div class="card">Baixa: 5 min</div>
+    <div class="card">Média: 10 min</div>
+    <div class="card">Alta: 15 min</div>
+    <button onclick="irPara('tela7')">⬅️ Voltar</button>
+  </div>
+
+  <div class="screen" id="planta-banana">
+    <h2>🍌 Banana</h2>
+    <div class="card">Baixa: 7 min</div>
+    <div class="card">Média: 12 min</div>
+    <div class="card">Alta: 18 min</div>
+    <button onclick="irPara('tela7')">⬅️ Voltar</button>
+  </div>
+
+  <div class="screen" id="planta-melancia">
+    <h2>🍉 Melancia</h2>
+    <div class="card">Baixa: 8 min</div>
+    <div class="card">Média: 13 min</div>
+    <div class="card">Alta: 19 min</div>
+    <button onclick="irPara('tela7')">⬅️ Voltar</button>
+  </div>
+
+  <div class="screen" id="planta-milho">
+    <h2>🌽 Milho</h2>
+    <div class="card">Baixa: 6 min</div>
+    <div class="card">Média: 11 min</div>
+    <div class="card">Alta: 17 min</div>
+    <button onclick="irPara('tela7')">⬅️ Voltar</button>
+  </div>
+
+  <div class="screen" id="planta-abacaxi">
+    <h2>🍍 Abacaxi</h2>
+    <div class="card">Baixa: 9 min</div>
+    <div class="card">Média: 14 min</div>
+    <div class="card">Alta: 20 min</div>
+    <button onclick="irPara('tela7')">⬅️ Voltar</button>
+  </div>
+
+  <script>
+    function irPara(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
